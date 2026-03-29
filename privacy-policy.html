@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — PDF Tools Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:       #1A237E;
+    --navy-dark:  #0D1357;
+    --navy-light: #E8EAF6;
+    --coral:      #FF5252;
+    --coral-soft: #FFEBEE;
+    --gold:       #FFD740;
+    --bg:         #F5F6FF;
+    --surface:    #FFFFFF;
+    --text:       #0D1357;
+    --muted:      #5C6BC0;
+    --border:     #C5CAE9;
+    --radius:     12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  header {
+    background: var(--navy);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .header-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--coral);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .logo-mark svg { width: 20px; height: 20px; fill: white; }
+
+  .header-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: white;
+    letter-spacing: -0.2px;
+  }
+
+  .header-subtitle {
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 400;
+    margin-top: 1px;
+  }
+
+  /* ── Hero band ── */
+  .hero {
+    background: var(--navy);
+    padding: 56px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 120%, rgba(255,82,82,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 400;
+    color: white;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    position: relative;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-meta {
+    margin-top: 16px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    position: relative;
+  }
+
+  .hero-meta span {
+    display: inline-block;
+    margin: 0 10px;
+  }
+
+  .hero-meta span::before {
+    content: '·';
+    margin-right: 10px;
+    color: var(--gold);
+  }
+
+  .hero-meta span:first-child::before { display: none; }
+
+  /* ── Layout ── */
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  @media (max-width: 680px) {
+    .page { grid-template-columns: 1fr; }
+    .toc { display: none; }
+  }
+
+  /* ── Table of contents ── */
+  .toc {
+    position: sticky;
+    top: 88px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    font-size: 13px;
+  }
+
+  .toc-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .toc a {
+    display: block;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 5px 0;
+    border-left: 2px solid transparent;
+    padding-left: 10px;
+    margin-left: -10px;
+    transition: color 0.15s, border-color 0.15s;
+    line-height: 1.4;
+  }
+
+  .toc a:hover {
+    color: var(--navy);
+    border-left-color: var(--coral);
+  }
+
+  /* ── Content ── */
+  .content { min-width: 0; }
+
+  /* Summary card */
+  .summary-card {
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--navy);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    font-size: 15px;
+    color: var(--navy-dark);
+    line-height: 1.7;
+  }
+
+  .summary-card strong {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    color: var(--navy);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 44px;
+    scroll-margin-top: 100px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--navy);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--navy-dark);
+    letter-spacing: -0.2px;
+  }
+
+  p {
+    color: #2C3558;
+    margin-bottom: 14px;
+    font-size: 15.5px;
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  ul, ol {
+    padding-left: 0;
+    list-style: none;
+    margin-bottom: 14px;
+  }
+
+  li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 15.5px;
+    color: #2C3558;
+    margin-bottom: 8px;
+    line-height: 1.6;
+  }
+
+  li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--coral);
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+
+  /* Highlight box */
+  .highlight {
+    background: var(--coral-soft);
+    border: 1px solid rgba(255,82,82,0.25);
+    border-left: 4px solid var(--coral);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 14.5px;
+    color: #5A1515;
+    line-height: 1.65;
+  }
+
+  .highlight strong { font-weight: 600; }
+
+  /* Info box */
+  .info-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 14.5px;
+    color: #2C3558;
+  }
+
+  .info-box .info-title {
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  /* Contact card */
+  .contact-card {
+    background: var(--navy);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-top: 8px;
+    color: white;
+  }
+
+  .contact-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .contact-card p { color: rgba(255,255,255,0.75); font-size: 15px; }
+
+  .contact-card a {
+    display: inline-block;
+    margin-top: 14px;
+    background: var(--coral);
+    color: white;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    transition: opacity 0.15s;
+  }
+
+  .contact-card a:hover { opacity: 0.88; }
+
+  /* Footer */
+  footer {
+    background: var(--navy-dark);
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    font-size: 13px;
+    padding: 28px 24px;
+    line-height: 1.8;
+  }
+
+  footer strong { color: rgba(255,255,255,0.75); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
+    </div>
+    <div>
+      <div class="header-title">PDF Tools Pro</div>
+      <div class="header-subtitle">by AIA Zee Tech</div>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Privacy <em>Policy</em></h1>
+  <div class="hero-meta">
+    <span>Effective: January 1, 2025</span>
+    <span>Last updated: January 1, 2025</span>
+    <span>Version 1.0</span>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- Table of Contents -->
+  <aside class="toc">
+    <div class="toc-label">Contents</div>
+    <a href="#overview">Overview</a>
+    <a href="#information">Information we collect</a>
+    <a href="#usage">How we use it</a>
+    <a href="#third-party">Third-party services</a>
+    <a href="#storage">Data storage</a>
+    <a href="#children">Children's privacy</a>
+    <a href="#permissions">App permissions</a>
+    <a href="#rights">Your rights</a>
+    <a href="#changes">Policy changes</a>
+    <a href="#contact">Contact us</a>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <div class="summary-card">
+      <strong>Plain English Summary</strong>
+      PDF Tools Pro processes your PDF and image files entirely on your device. We do not upload, store, or sell your documents. The only data that leaves your device is anonymous analytics and ad-related data handled by Google — standard for free Android apps.
+    </div>
+
+    <!-- 1. Overview -->
+    <section class="section" id="overview">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <h2>Overview</h2>
+      </div>
+      <p>PDF Tools Pro ("the App", "we", "our") is developed and maintained by AIA Zee Tech. This Privacy Policy explains how we handle information when you use our Android application.</p>
+      <p>We are committed to protecting your privacy. Your documents are yours — we have no interest in reading, storing, or transmitting them. All PDF and image processing happens locally on your device using Android's built-in APIs.</p>
+    </section>
+
+    <!-- 2. Information We Collect -->
+    <section class="section" id="information">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <h2>Information we collect</h2>
+      </div>
+
+      <div class="info-box">
+        <div class="info-title">What we do NOT collect</div>
+        We never collect, access, upload, or transmit the contents of your PDF or image files. All file processing is performed locally on your device.
+      </div>
+
+      <p>The App may collect the following non-personal information through third-party SDKs:</p>
+
+      <ul>
+        <li>Device type, Android version, and screen size (for crash reporting and compatibility)</li>
+        <li>Anonymous usage events such as which features are used and how frequently (via Firebase Analytics)</li>
+        <li>Crash logs and error reports to help us identify and fix bugs</li>
+        <li>Advertising identifiers used by Google AdMob to serve relevant ads to free users</li>
+        <li>Purchase records processed by Google Play Billing when you buy the Premium upgrade</li>
+      </ul>
+
+      <p>None of this information is personally identifiable on its own, and we do not combine it with any data that could identify you as an individual.</p>
+    </section>
+
+    <!-- 3. How We Use It -->
+    <section class="section" id="usage">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <h2>How we use information</h2>
+      </div>
+      <p>The limited data collected is used exclusively for the following purposes:</p>
+      <ul>
+        <li>Improving app stability by analysing crash reports and error logs</li>
+        <li>Understanding which features are most useful so we can prioritise development</li>
+        <li>Displaying advertisements to users on the free tier (removed for Premium users)</li>
+        <li>Processing and verifying in-app purchases through Google Play</li>
+        <li>Ensuring the app functions correctly across different Android devices</li>
+      </ul>
+
+      <div class="highlight">
+        <strong>We do not sell your data.</strong> We do not share your information with third parties for their own marketing purposes. We do not build profiles of individual users.
+      </div>
+    </section>
+
+    <!-- 4. Third-Party Services -->
+    <section class="section" id="third-party">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <h2>Third-party services</h2>
+      </div>
+      <p>The App integrates the following third-party services. Each has its own privacy policy which governs how they handle data:</p>
+
+      <ul>
+        <li><strong>Google AdMob</strong> — displays advertisements on the free tier. May collect device identifiers and usage data to serve relevant ads. <em>Privacy Policy: policies.google.com/privacy</em></li>
+        <li><strong>Google Firebase Analytics</strong> — anonymous event tracking to help us understand feature usage and app performance. <em>Privacy Policy: firebase.google.com/support/privacy</em></li>
+        <li><strong>Google Play Billing</strong> — handles all payment processing for the Premium upgrade. We never see or store your payment card details. <em>Privacy Policy: policies.google.com/privacy</em></li>
+      </ul>
+
+      <p>You can opt out of personalised advertising at any time through your Android device settings under <em>Google → Ads → Opt out of Ads Personalisation</em>.</p>
+    </section>
+
+    <!-- 5. Data Storage -->
+    <section class="section" id="storage">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <h2>Data storage &amp; security</h2>
+      </div>
+      <p>Processed PDF files are saved to your device's internal storage within the app's private directory. These files are accessible only to the App and to you via the share and open features.</p>
+      <p>A local database on your device stores metadata about recently processed files — file name, page count, file size, and operation type. This data never leaves your device and is deleted when you uninstall the App.</p>
+      <p>We do not operate servers that store your documents. There is no cloud upload, no account system, and no remote backup of your files.</p>
+    </section>
+
+    <!-- 6. Children's Privacy -->
+    <section class="section" id="children">
+      <div class="section-header">
+        <div class="section-num">6</div>
+        <h2>Children's privacy</h2>
+      </div>
+      <p>PDF Tools Pro is not directed at children under the age of 13. We do not knowingly collect personal information from children. If you are a parent or guardian and believe your child has provided us with personal information, please contact us and we will delete it promptly.</p>
+    </section>
+
+    <!-- 7. Permissions -->
+    <section class="section" id="permissions">
+      <div class="section-header">
+        <div class="section-num">7</div>
+        <h2>App permissions explained</h2>
+      </div>
+      <p>The App requests the following Android permissions:</p>
+      <ul>
+        <li><strong>READ_MEDIA_IMAGES / READ_EXTERNAL_STORAGE</strong> — required to let you select images and PDF files from your device for processing. We read files only when you explicitly choose them.</li>
+        <li><strong>WRITE_EXTERNAL_STORAGE</strong> (Android 9 and below only) — required to save processed files to your device on older Android versions.</li>
+        <li><strong>INTERNET</strong> — required to load advertisements and send anonymous analytics data.</li>
+        <li><strong>ACCESS_NETWORK_STATE</strong> — used to check connectivity before attempting to load ads.</li>
+      </ul>
+    </section>
+
+    <!-- 8. Your Rights -->
+    <section class="section" id="rights">
+      <div class="section-header">
+        <div class="section-num">8</div>
+        <h2>Your rights</h2>
+      </div>
+      <p>You have the following rights regarding your data:</p>
+      <ul>
+        <li><strong>Delete local data</strong> — uninstalling the App removes all locally stored files and metadata from your device.</li>
+        <li><strong>Opt out of personalised ads</strong> — go to Android Settings → Google → Ads → Opt out of Ads Personalisation.</li>
+        <li><strong>Reset advertising ID</strong> — go to Android Settings → Google → Ads → Reset advertising ID.</li>
+        <li><strong>Contact us</strong> — for any privacy-related requests or questions, email us directly (see section 10 below).</li>
+      </ul>
+    </section>
+
+    <!-- 9. Policy Changes -->
+    <section class="section" id="changes">
+      <div class="section-header">
+        <div class="section-num">9</div>
+        <h2>Changes to this policy</h2>
+      </div>
+      <p>We may update this Privacy Policy from time to time. Any changes will be reflected by the "Last updated" date at the top of this page. For significant changes, we will notify users via an in-app notice.</p>
+      <p>Continued use of the App after any changes constitutes your acceptance of the updated policy. We encourage you to review this page periodically.</p>
+    </section>
+
+    <!-- 10. Contact -->
+    <section class="section" id="contact">
+      <div class="section-header">
+        <div class="section-num">10</div>
+        <h2>Contact us</h2>
+      </div>
+      <p>If you have any questions, concerns, or requests regarding this Privacy Policy or how your data is handled, please reach out to us:</p>
+      <div class="contact-card">
+        <h3>AIA Zee Tech</h3>
+        <p>We typically respond to privacy inquiries within 48 hours. Your questions and concerns are always welcome.</p>
+        <a href="mailto:aiazeetech@gmail.com?subject=PDF Tools Pro — Privacy Inquiry">aiazeetech@gmail.com</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <strong>PDF Tools Pro</strong> — Privacy Policy<br>
+  &copy; 2025 AIA Zee Tech. All rights reserved.<br>
+  This policy applies to the PDF Tools Pro Android application.
+</footer>
+
+</body>
+</html>
